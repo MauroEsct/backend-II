@@ -2,7 +2,7 @@ import UsersDAO from '../dao/users.dao.js';
 import UserRepository from './users.repository.js';
 import TicketsDAO from '../dao/tickets.dao.js';
 import TicketRepository from './tickets.repository.js';
-import ProductsDAO from '../dao/products.dao.js';
+import ProductsDAO from '../dao/products.dao.js'; 
 import ProductRepository from './products.repository.js';
 import CartsDAO from '../dao/carts.dao.js';
 import CartRepository from './carts.repository.js';

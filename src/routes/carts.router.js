@@ -1,11 +1,3 @@
-import { Router } from 'express';
-import passport from 'passport';
-import { authorization } from '../middlewares/auth.middleware.js';
-import { ticketService, cartService, productService } from '../repositories/index.js';
-import { v4 as uuidv4 } from 'uuid';
-
-const router = Router();
-
 router.post('/:cid/purchase', 
     passport.authenticate('jwt', { session: false }), 
     authorization('user'),
@@ -18,8 +10,8 @@ router.post('/:cid/purchase',
             const unprocessedProducts = [];
 
             for (const item of cart.products) {
-                const productInDB = item.product;
-
+                const productInDB = await productService.getProductById(item.product._id);
+                
                 if (productInDB.stock >= item.quantity) {
                     productInDB.stock -= item.quantity;
                     await productService.updateProduct(productInDB._id, productInDB);
@@ -44,13 +36,11 @@ router.post('/:cid/purchase',
 
             res.send({ 
                 status: "success", 
-                message: "Compra procesada", 
-                unprocessed: unprocessedProducts 
+                message: totalAmount > 0 ? "Compra finalizada" : "No se procesó ningún producto por falta de stock",
+                unprocessedProducts 
             });
         } catch (error) {
             res.status(500).send({ status: "error", error: error.message });
         }
     }
 );
-
-export default router;
