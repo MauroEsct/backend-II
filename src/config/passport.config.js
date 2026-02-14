@@ -7,7 +7,7 @@ const ExtractJWT = jwt.ExtractJwt;
 const initializePassport = () => {
     passport.use('jwt', new JWTStrategy({
         jwtFromRequest: ExtractJWT.fromAuthHeaderAsBearerToken(),
-        secretOrKey: 'coderSecret'
+        secretOrKey: process.env.JWT_SECRET
     }, async (jwt_payload, done) => {
         try {
             return done(null, jwt_payload);
